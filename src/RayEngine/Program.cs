@@ -13,8 +13,9 @@ internal class Program
                 WindowWidth = 720,
                 WindowHeight = 480,
                 VsyncEnabled = true,
-                WindowMode = WindowMode.Windowed,
-                Msaa4xEnabled = true
+                Msaa4xEnabled = true,
+                ExclusiveFullscreen = true,
+                TargetFPS = 180,
             }
         );
 

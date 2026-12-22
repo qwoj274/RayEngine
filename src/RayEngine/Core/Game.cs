@@ -1,5 +1,7 @@
 using Raylib_cs;
 using RayEngine.Core.Entity;
+using System.Reflection;
+using System.Linq;
 
 namespace RayEngine.Core
 {
@@ -14,35 +16,32 @@ namespace RayEngine.Core
         {
             Name = name;
             Settings = settings;
-            Initialize();
             EntityHandler = entityHandler ?? new EntityHandler();
+            Initialize();
         }
 
         private void Initialize()
         {
             Raylib.SetConfigFlags(GetFlags());
             Raylib.InitWindow(Settings.WindowWidth, Settings.WindowHeight, Name);
-            if (Settings.WindowMode == WindowMode.Borderless)
-                Raylib.ToggleBorderlessWindowed();
+            Raylib.SetTargetFPS(Settings.TargetFPS);
 
             IsRunning = true;
         }
 
-        /// if struct GameSettings will grow with boolean fields,
-        /// it will be good idea to change raylib flags detection logic
-        /// in the GetFlags() down here.
         private ConfigFlags GetFlags()
         {
-            ConfigFlags flags = ConfigFlags.ResizableWindow;
+            ConfigFlags flags = 0;
 
-            if (Settings.VsyncEnabled)
-                flags |= ConfigFlags.VSyncHint;
+            FieldInfo[] fields = typeof(GameSettings).GetFields().Where(f => f.FieldType == typeof(bool)).ToArray();
 
-            if (Settings.Msaa4xEnabled)
-                flags |= ConfigFlags.Msaa4xHint;
+            foreach (var field in fields)
+            {
+                string field_name = field.Name;
+                if (field.GetValue(Settings) is true)
+                    flags |= GameSettings.GetFlag(field_name);
+            }
 
-            if (Settings.WindowMode == WindowMode.ExclusiveFullscreen)
-                flags |= ConfigFlags.FullscreenMode;
             return flags;
         }
 
@@ -50,6 +49,14 @@ namespace RayEngine.Core
         {
             var flags = GetFlags();
             Raylib.SetWindowState(flags);
+        }
+
+        public void ToggleFullscreen()
+        {
+            if (Settings.ExclusiveFullscreen)
+                Raylib.ToggleFullscreen();
+            else
+                Raylib.ToggleBorderlessWindowed();
         }
 
         private void Render()
@@ -65,6 +72,8 @@ namespace RayEngine.Core
         {
             // some logic with updating entities
             EntityHandler.UpdateAll();
+            if (Raylib.IsKeyPressed(KeyboardKey.F11))
+                ToggleFullscreen();
         }
 
         public void Run()
