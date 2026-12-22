@@ -1,7 +1,7 @@
-using ConsoleApp.src.Render;
+using RayEngine.Render;
 using System.Numerics;
 
-namespace ConsoleApp.src.Core.Entity
+namespace RayEngine.Core.Entity
 {
     internal class Entity2D(IDrawable drawable) : BaseEntity
     {

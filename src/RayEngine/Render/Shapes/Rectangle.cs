@@ -1,7 +1,7 @@
 using Raylib_cs;
 using System.Numerics;
 
-namespace ConsoleApp.src.Render.Shapes
+namespace RayEngine.Render.Shapes
 {
     internal class Rectangle(Vector2 size, Color color) : AbstractShape
     {

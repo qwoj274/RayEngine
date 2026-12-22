@@ -1,4 +1,4 @@
-﻿namespace ConsoleApp.src.Core.Entity
+﻿namespace RayEngine.Core.Entity
 {
     internal abstract class BaseEntity : IEntity
     {

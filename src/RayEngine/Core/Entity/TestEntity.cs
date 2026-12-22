@@ -1,6 +1,6 @@
-﻿using ConsoleApp.src.Render.Shapes;
+﻿using RayEngine.Render.Shapes;
 
-namespace ConsoleApp.src.Core.Entity
+namespace RayEngine.Core.Entity
 {
     internal class TestEntity(Circle circle) : Entity2D(circle)
     {

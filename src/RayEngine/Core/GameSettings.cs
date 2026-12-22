@@ -1,4 +1,4 @@
-namespace ConsoleApp.src.Core
+namespace RayEngine.Core
 {
     internal struct GameSettings
     {

@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace ConsoleApp.src.Render.Shapes
+namespace RayEngine.Render.Shapes
 {
     internal abstract class AbstractShape : IDrawable
     {

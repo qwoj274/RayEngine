@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ConsoleApp.src.Core.Entity
+namespace RayEngine.Core.Entity
 {
     internal class EntityHandler
     {

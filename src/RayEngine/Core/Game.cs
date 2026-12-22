@@ -1,7 +1,7 @@
 using Raylib_cs;
-using ConsoleApp.src.Core.Entity;
+using RayEngine.Core.Entity;
 
-namespace ConsoleApp.src.Core
+namespace RayEngine.Core
 {
     internal class Game
     {
@@ -31,7 +31,6 @@ namespace ConsoleApp.src.Core
         /// if struct GameSettings will grow with boolean fields,
         /// it will be good idea to change raylib flags detection logic
         /// in the GetFlags() down here.
-        
         private ConfigFlags GetFlags()
         {
             ConfigFlags flags = ConfigFlags.ResizableWindow;

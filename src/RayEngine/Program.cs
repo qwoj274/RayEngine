@@ -1,5 +1,5 @@
-﻿using ConsoleApp.src.Core;
-using ConsoleApp.src.Core.Entity;
+﻿using RayEngine.Core;
+using RayEngine.Core.Entity;
 using Raylib_cs;
 
 internal class Program
@@ -20,7 +20,7 @@ internal class Program
 
         game.EntityHandler.CreateNew(
                 new TestEntity(
-                        new ConsoleApp.src.Render.Shapes.Circle(10, Color.Green)
+                        new RayEngine.Render.Shapes.Circle(10, Color.Green)
                     )
             );
 

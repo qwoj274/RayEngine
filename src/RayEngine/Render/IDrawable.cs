@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace ConsoleApp.src.Render
+namespace RayEngine.Render
 {
     internal interface IDrawable
     {
