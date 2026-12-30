@@ -1,14 +1,20 @@
-﻿using RayEngine.Core;
+﻿using System;
+using RayEngine.Core;
 using RayEngine.Core.Entity;
+using RayEngine.Logging;
+using RayEngine.Render.Shapes;
 using Raylib_cs;
 
 internal class Program
 {
-    static void Main(string[] args)
+    private static void Main(string[] args)
     {
+        Logger.ChangeRaylibLogLevel = false;
+        Logger.SetLogLevel(LogType.Info);
+        Logger.Log("Hello World!", LogType.Debug);
         Game game = new(
             name: "SnakeGame",
-            settings: new()
+            settings: new GameSettings
             {
                 WindowWidth = 720,
                 WindowHeight = 480,
@@ -18,12 +24,13 @@ internal class Program
                 TargetFPS = 180,
             }
         );
-
-        game.EntityHandler.CreateNew(
-                new TestEntity(
-                        new RayEngine.Render.Shapes.Circle(10, Color.Green)
-                    )
-            );
+        IEntity entity = new TestEntity(new Circle(10, Color.Green));
+        var guid = game.EntityHandler.Register(entity);
+        if (guid != null)
+        {
+            var givenEntity = game.EntityHandler.GetEntity((Guid)guid);
+            Logger.Log($"Entity with type {givenEntity.GetType()} has been created", LogType.Info);
+        }
 
         game.Run();
     }

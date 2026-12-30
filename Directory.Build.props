@@ -1,0 +1,6 @@
+<Project>
+    <PropertyGroup>
+        <OutDir>$(SolutionDir)artifacts\bin\$(MSBuildProjectName)\$(Configuration)\</OutDir>
+        <BaseIntermediateOutputPath>$(SolutionDir)artifacts\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    </PropertyGroup>
+</Project>

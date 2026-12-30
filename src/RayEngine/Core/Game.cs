@@ -10,13 +10,13 @@ namespace RayEngine.Core
         public string Name { get; private set; }
         public GameSettings Settings { get; private set; }
         public bool IsRunning { get; private set; } = false;
-        public EntityHandler EntityHandler { get; private set; }
+        public EntityService EntityHandler { get; private set; }
 
-        public Game(string name, GameSettings settings, EntityHandler? entityHandler = null)
+        public Game(string name, GameSettings settings, EntityService? entityHandler = null)
         {
             Name = name;
             Settings = settings;
-            EntityHandler = entityHandler ?? new EntityHandler();
+            EntityHandler = entityHandler ?? new EntityService();
             Initialize();
         }
 
@@ -37,9 +37,9 @@ namespace RayEngine.Core
 
             foreach (var field in fields)
             {
-                string field_name = field.Name;
+                var fieldName = field.Name;
                 if (field.GetValue(Settings) is true)
-                    flags |= GameSettings.GetFlag(field_name);
+                    flags |= GameSettings.GetFlag(fieldName);
             }
 
             return flags;

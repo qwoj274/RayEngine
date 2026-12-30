@@ -1,0 +1,2 @@
+# RayEngine
+A highly simplified game engine that uses only raylib functions and C# bindings instead of high-performanced GPU instructions. This project is not following all the rules of game engine development and publishes "as-is". It can be considered more as educational example.

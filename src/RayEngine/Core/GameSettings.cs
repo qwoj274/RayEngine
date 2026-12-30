@@ -15,8 +15,6 @@ namespace RayEngine.Core
 
         public static ConfigFlags GetFlag(string settingName)
         {
-            const ConfigFlags FlagNotFound = 0;
-            
             switch (settingName)
             {
                 case nameof(VsyncEnabled):
@@ -24,8 +22,7 @@ namespace RayEngine.Core
                 case nameof(Msaa4xEnabled):
                     return ConfigFlags.Msaa4xHint;
                 default:
-                    Logger.Log($"Missing flag \"{settingName}\", using 0 by default", LogType.LOG_WARN);
-                    return FlagNotFound;
+                    throw new ArgumentException($"Missing flag: {settingName}");
             }
         }
     }

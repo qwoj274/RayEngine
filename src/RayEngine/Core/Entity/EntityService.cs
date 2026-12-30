@@ -1,22 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
+using RayEngine.Logging;
 
 namespace RayEngine.Core.Entity
 {
-    internal class EntityHandler
+    internal class EntityService
     {
-        private Dictionary<Guid, IEntity> _entities = new();
+        private readonly Dictionary<Guid, IEntity> _entities = new();
 
-        public EntityHandler()
+        public EntityService()
         {
-            ///
         }
 
-        public Guid? CreateNew(IEntity entity)
+        public Guid? Register(IEntity entity)
         {
-            Guid guid = Guid.NewGuid();
+            var guid = Guid.NewGuid();
             if (_entities.TryAdd(guid, entity))
+            {
+                Logger.Log($"Entity {guid} has been registered (GUID : {guid})", nameof(EntityService), LogType.Info);
                 return guid;
+            }
+            Logger.Log($"Entity \"{entity.GetType().Name}\" could not be registered", nameof(EntityService), LogType.Error);
             return null;
         }
 
@@ -37,15 +41,6 @@ namespace RayEngine.Core.Entity
         {
             foreach (var entity in _entities.Values)
             {
-                entity.Render();
-            }
-        }
-
-        public void UpdateAndRenderAll()
-        {
-            foreach (var entity in _entities.Values)
-            {
-                entity.Update();
                 entity.Render();
             }
         }
